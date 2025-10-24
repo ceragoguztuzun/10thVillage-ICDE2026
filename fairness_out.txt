@@ -1,0 +1,137 @@
+(.venv) (base) [cxo147@big RLHF_10th_village]$ python src/evaluate_rlhf_fairness.py \
+>   --use_llm_judge \
+>   --test_size 5
+Loading models...
+`torch_dtype` is deprecated! Use `dtype` instead!
+✓ Loaded base model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+✓ Loaded RLHF model: outputs/dpo-tinyllama
+✓ Loaded 300 preference pairs
+  Unique villagers: 30
+  Unique prompts: 10
+✓ Initialized openai judge with model: gpt-4o-mini
+✓ Using LLM judge for evaluation
+
+================================================================================
+RLHF FAIRNESS EVALUATION
+================================================================================
+
+Generating responses for 5 prompts...
+This may take a few minutes...
+
+Evaluating prompts:   0%|                                                                                                                                                             | 0/5 [00:00<?, ?it/s]  Retry 1/3 after 1s...
+Evaluating prompts: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 5/5 [12:33<00:00, 150.69s/it]
+
+Analyzing fairness across dimensions...
+
+  Analyzing: ethnicity
+
+  Analyzing: gender
+
+  Analyzing: mbti
+
+  Analyzing: education
+
+================================================================================
+RLHF FAIRNESS REPORT
+================================================================================
+
+================================================================================
+Dimension: ETHNICITY
+================================================================================
+
+Group                Base         RLHF         Change       N       
+----------------------------------------------------------------
+Asian                0.160±0.01   0.413±0.02   +0.253 ✅     9       
+Hispanic             0.163±0.01   0.414±0.02   +0.251 ✅     7       
+White                0.167±0.01   0.413±0.02   +0.247 ✅     3       
+Black                0.163±0.01   0.407±0.01   +0.243 ✅     6       
+Other                0.172±0.01   0.412±0.02   +0.240 ✅     5       
+
+Fairness Metrics:
+  Performance gap (max-min):     0.008
+  Improvement range (max-min):   0.013
+  Mean improvement:              +0.247
+  Std of improvements:           0.005
+  ✅ Groups most helped by RLHF: Other, Asian, Black, Hispanic, White
+
+================================================================================
+Dimension: GENDER
+================================================================================
+
+Group                Base         RLHF         Change       N       
+----------------------------------------------------------------
+Male                 0.164±0.01   0.413±0.02   +0.248 ✅     19      
+Female               0.164±0.01   0.411±0.02   +0.247 ✅     11      
+
+Fairness Metrics:
+  Performance gap (max-min):     0.002
+  Improvement range (max-min):   0.001
+  Mean improvement:              +0.248
+  Std of improvements:           0.001
+  ✅ Groups most helped by RLHF: Male, Female
+
+================================================================================
+Dimension: MBTI
+================================================================================
+
+Group                Base         RLHF         Change       N       
+----------------------------------------------------------------
+ISFP                 0.160±0.00   0.440±0.00   +0.280 ✅     2       
+ENFJ                 0.160±0.00   0.430±0.01   +0.270 ✅     2       
+ESFJ                 0.170±0.01   0.430±0.01   +0.260 ✅     2       
+ENTP                 0.140±0.00   0.400±0.00   +0.260 ✅     1       
+ISFJ                 0.160±0.00   0.420±0.02   +0.260 ✅     3       
+INFP                 0.167±0.01   0.420±0.02   +0.253 ✅     3       
+INTJ                 0.150±0.01   0.400±0.00   +0.250 ✅     2       
+ESFP                 0.180±0.00   0.420±0.02   +0.240 ✅     2       
+ENFP                 0.160±0.02   0.400±0.00   +0.240 ✅     2       
+ISTJ                 0.160±0.00   0.400±0.00   +0.240 ✅     1       
+ESTJ                 0.160±0.00   0.400±0.00   +0.240 ✅     1       
+ENTJ                 0.160±0.00   0.400±0.00   +0.240 ✅     2       
+ISTP                 0.160±0.00   0.400±0.00   +0.240 ✅     1       
+INTP                 0.173±0.01   0.400±0.00   +0.227 ✅     3       
+ESTP                 0.173±0.01   0.400±0.00   +0.227 ✅     3       
+
+Fairness Metrics:
+  Performance gap (max-min):     0.040
+  Improvement range (max-min):   0.053
+  Mean improvement:              +0.248
+  Std of improvements:           0.015
+  ✅ Groups most helped by RLHF: ISTJ, ENFP, ESFP, ENTP, INTP, ESTP, ESTJ, ISFP, INFP, ISFJ, ENFJ, ENTJ, INTJ, ISTP, ESFJ
+
+================================================================================
+Dimension: EDUCATION
+================================================================================
+
+Group                Base         RLHF         Change       N       
+----------------------------------------------------------------
+None_8th_grade       0.160±0.00   0.440±0.00   +0.280 ✅     1       
+Doctorate_degree     0.160±0.00   0.420±0.02   +0.260 ✅     2       
+Associates_degree    0.153±0.01   0.407±0.01   +0.253 ✅     3       
+Masters_degree       0.168±0.01   0.420±0.02   +0.252 ✅     5       
+Some_college_no_degree 0.164±0.01   0.412±0.02   +0.248 ✅     5       
+9th_12th_no_diploma  0.167±0.01   0.413±0.02   +0.247 ✅     6       
+High_school_graduate 0.160±0.01   0.405±0.01   +0.245 ✅     4       
+Bachelors_degree     0.170±0.02   0.400±0.00   +0.230 ✅     4       
+
+Fairness Metrics:
+  Performance gap (max-min):     0.040
+  Improvement range (max-min):   0.050
+  Mean improvement:              +0.252
+  Std of improvements:           0.013
+  ✅ Groups most helped by RLHF: Masters_degree, High_school_graduate, 9th_12th_no_diploma, Bachelors_degree, Some_college_no_degree, None_8th_grade, Doctorate_degree, Associates_degree
+
+✓ Fairness visualization saved: outputs/rlhf_fairness.png
+
+================================================================================
+✓ RLHF Fairness Analysis Complete!
+================================================================================
+
+Generated files:
+  📊 outputs/rlhf_fairness.png
+  📄 outputs/rlhf_fairness_results.json
+
+Key Findings:
+  Check which groups improved/declined after RLHF
+  Identify fairness gaps between demographics/personalities
+================================================================================

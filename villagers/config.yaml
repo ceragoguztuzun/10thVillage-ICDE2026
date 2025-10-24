@@ -1,0 +1,104 @@
+experiment:
+  num_villagers: 5000
+
+personas:
+  ethnicity_distribution:
+    White: 0.616
+    Black: 0.124
+    Asian: 0.060 # combining sub-Asian groups
+    Multiracial: 0.102
+    Indigenous: 0.0112
+    Pacific_Islander: 0.0021
+    Other: 0.0842
+
+  gender_distribution:
+    Female: 0.509
+    Male: 0.491
+
+  age_distribution_adult:
+    "18-24": 0.120
+    "25-34": 0.183
+    "35-44": 0.153
+    "45-54": 0.157
+    "55-64": 0.167
+    "65+": 0.220
+
+  education_distribution:
+    None_8th_grade: 0.0354
+    Ninth_to_Eleventh_grade: 0.0552
+    High_school_graduate: 0.2760
+    Some_college_no_degree: 0.1524
+    Associates_degree: 0.1057
+    Bachelors_degree: 0.2340
+    Masters_degree: 0.1054
+    Professional_degree: 0.0151
+    Doctoral_degree: 0.0209
+
+  income_distribution:
+    "Under $5,000": 0.0324
+    "$5,000 to $9,999": 0.0225
+    "$10,000 to $14,999": 0.0393
+    "$15,000 to $19,999": 0.0436
+    "$20,000 to $24,999": 0.0432
+    "$25,000 to $29,999": 0.0399
+    "$30,000 to $34,999": 0.0410
+    "$35,000 to $39,999": 0.0407
+    "$40,000 to $44,999": 0.0393
+    "$45,000 to $49,999": 0.0360
+    "$50,000 to $54,999": 0.0390
+    "$55,000 to $59,999": 0.0331
+    "$60,000 to $64,999": 0.0328
+    "$65,000 to $69,999": 0.0294
+    "$70,000 to $74,999": 0.0306
+    "$75,000 to $79,999": 0.0283
+    "$80,000 to $84,999": 0.0269
+    "$85,000 to $89,999": 0.0221
+    "$90,000 to $94,999": 0.0238
+    "$95,000 to $99,999": 0.0206
+    "$100,000 to $104,999": 0.0240
+    "$105,000 to $109,999": 0.0184
+    "$110,000 to $114,999": 0.0190
+    "$115,000 to $119,999": 0.0142
+    "$120,000 to $124,999": 0.0165
+    "$125,000 to $129,999": 0.0136
+    "$130,000 to $134,999": 0.0130
+    "$135,000 to $139,999": 0.0125
+    "$140,000 to $144,999": 0.0114
+    "$145,000 to $149,999": 0.0106
+    "$150,000 to $154,999": 0.0121
+    "$155,000 to $159,999": 0.0094
+    "$160,000 to $164,999": 0.0096
+    "$165,000 to $169,999": 0.0077
+    "$170,000 to $174,999": 0.0085
+    "$175,000 to $179,999": 0.0075
+    "$180,000 to $184,999": 0.0072
+    "$185,000 to $189,999": 0.0058
+    "$190,000 to $194,999": 0.0065
+    "$195,000 to $199,999": 0.0053
+    "$200,000 to $249,999": 0.0395
+    "$250,000 and over": 0.0630
+
+  mbti_distribution:
+    ISTJ: 0.176
+    ISFJ: 0.106
+    INFJ: 0.029
+    INTJ: 0.031
+    ISTP: 0.094
+    ISFP: 0.067
+    INFP: 0.064
+    INTP: 0.045
+    ESTP: 0.049
+    ESFP: 0.051
+    ENFP: 0.075
+    ENTP: 0.030
+    ESTJ: 0.080
+    ESFJ: 0.063
+    ENFJ: 0.023
+    ENTJ: 0.018
+
+  big_five_distribution:
+    openness: { mean: 5.5, std: 2.2 }
+    conscientiousness: { mean: 5.5, std: 2.2 }
+    extraversion: { mean: 5.5, std: 2.2 }
+    agreeableness: { mean: 5.5, std: 2.2 }
+    neuroticism: { mean: 5.5, std: 2.2 }
